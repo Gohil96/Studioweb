@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AP Photo and Film | Arpan Gohil</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --text-main: #ffffff;
+            --text-muted: #d0d0d0;
+            --accent: #e50914; /* Cinematic Red accent */
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Global Fixed Camera Background --- */
+        body {
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            /* High-quality dark camera background image with a subtle dark overlay for readability */
+            background: linear-gradient(rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.85)), url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            z-index: -1;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        /* Frosted Glass Effect on Scroll */
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 15px 50px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.8);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #eaeaea;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn:hover {
+            background: #b80710;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(229, 9, 20, 0.6);
+        }
+
+        /* --- Services Section --- */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        /* Glassmorphism Cards */
+        .service-card {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            background: rgba(20, 20, 20, 0.6);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- Portfolio Section --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 300px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay span {
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Temporary message if no images are found */
+        .no-images-msg {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            background: rgba(20, 20, 20, 0.4);
+            border-radius: 10px;
+            border: 1px dashed rgba(255,255,255,0.2);
+            color: var(--text-muted);
+        }
+
+        /* --- Contact Section --- */
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: rgba(20, 20, 20, 0.5);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 60px 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .contact-info {
+            margin-bottom: 40px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-info p {
+            color: var(--text-main);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .social-btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .whatsapp { background: #25D366; }
+        .whatsapp:hover { background: #1ebe57; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4); }
+        
+        .instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .instagram:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(220, 39, 67, 0.4); }
+        
+        .email { background: #ea4335; }
+        .email:hover { background: #d33828; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(234, 67, 53, 0.4); }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- Animations & Utilities --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            nav { padding: 20px; }
+            .nav-links { display: none; }
+            .social-buttons { flex-direction: column; width: 100%; }
+            .social-btn { justify-content: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">AP Photo <span>&</span> Film</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home">
+        <h1 class="hero-title">AP Photo & Film</h1>
+        <p class="hero-subtitle">Cinematic Videography & Professional Photography by Arpan Gohil</p>
+        <a href="#contact" class="btn"><i class="fa-brands fa-whatsapp"></i> Book a Shoot</a>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="fade-in">
+        <h2 class="section-title">What We Do</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-camera service-icon"></i>
+                <h3>Photography</h3>
+                <p>From stunning portraits to grand event coverage. We capture raw emotions and perfect lighting to freeze your best moments in time.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-video service-icon"></i>
+                <h3>Cinematic Films</h3>
+                <p>High-quality videography, seamless editing, and storytelling. We create trendy reels, event highlights, and cinematic masterpieces.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-wand-magic-sparkles service-icon"></i>
+                <h3>Editing & Post-Production</h3>
+                <p>Professional color grading, retouching, and video editing to ensure the final product matches modern trends and aesthetics.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Portfolio Section -->
+    <section id="portfolio" class="fade-in">
+        <h2 class="section-title">Our Work</h2>
+        <!-- Javascript will inject images directly into this grid -->
+        <div class="portfolio-grid" id="dynamic-portfolio">
+            <!-- Images will load here automatically -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="fade-in">
+        <h2 class="section-title">Let's Work Together</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Arpan Gohil</h3>
+                <p><i class="fa-solid fa-phone"></i> +91 8758661198</p>
+                <p><i class="fa-solid fa-envelope"></i> Apdigital244@gmail.com</p>
+            </div>
+            
+            <div class="social-buttons">
+                <a href="https://wa.me/918758661198" target="_blank" class="social-btn whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> Message on WhatsApp
+                </a>
+                
+                <!-- Updated Instagram Link -->
+                <a href="https://www.instagram.com/apphoto_and_film?igsh=MW9kNmowbGxteGc1ZQ==" target="_blank" class="social-btn instagram">
+                    <i class="fa-brands fa-instagram"></i> Follow on Instagram
+                </a>
+
+                <a href="mailto:Apdigital244@gmail.com" class="social-btn email">
+                    <i class="fa-solid fa-envelope"></i> Send an Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AP Photo and Film. All Rights Reserved. Designed for Arpan Gohil.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navbar frosted glass effect on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- Dynamic Image Auto-Loader System ---
+        const portfolioGrid = document.getElementById('dynamic-portfolio');
+        let imageCounter = 1; // Start looking for 1.jpg
+
+        function loadPortfolioImages() {
+            // Define the path to look for images in a folder named "portfolio"
+            const imagePath = `portfolio/${imageCounter}.jpg`; 
+            
+            const img = new Image();
+            
+            // If the image exists and loads successfully
+            img.onload = function() {
+                // Create the portfolio item container
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'portfolio-item';
+                
+                // Add the image tag
+                const imgElement = document.createElement('img');
+                imgElement.src = imagePath;
+                imgElement.alt = `AP Photo Work ${imageCounter}`;
+                
+                // Add the hover overlay
+                const overlayDiv = document.createElement('div');
+                overlayDiv.className = 'portfolio-overlay';
+                overlayDiv.innerHTML = `<span>Work ${imageCounter}</span>`;
+                
+                // Construct the elements inside the grid
+                itemDiv.appendChild(imgElement);
+                itemDiv.appendChild(overlayDiv);
+                portfolioGrid.appendChild(itemDiv);
+                
+                // Increment counter and try to load the NEXT number
+                imageCounter++;
+                loadPortfolioImages(); 
+            };
+            
+            // If the image DOES NOT exist (hits the end of your files)
+            img.onerror = function() {
+                console.log(`Finished checking. Loaded ${imageCounter - 1} images to the portfolio.`);
+                
+                // If it couldn't even find 1.jpg, show an instruction message on the live site
+                if (imageCounter === 1) {
+                    portfolioGrid.innerHTML = `
+                        <div class="no-images-msg">
+                            <i class="fa-solid fa-folder-open" style="font-size: 2rem; margin-bottom: 10px; color: var(--accent);"></i>
+                            <p><strong>Ready for your photos!</strong></p>
+                            <p style="font-size: 0.9rem; margin-top: 5px;">Create a folder named <code>portfolio</code> in your GitHub repository and upload photos named <code>1.jpg</code>, <code>2.jpg</code>, etc. They will automatically appear here.</p>
+                        </div>
+                    `;
+                }
+            };
+            
+            // Trigger the loading attempt
+            img.src = imagePath;
+        }
+
+        // Start the loading sequence when the script runs
+        loadPortfolioImages();
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AP Photo and Film | Arpan Gohil</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --text-main: #ffffff;
+            --text-muted: #d0d0d0;
+            --accent: #e50914; /* Cinematic Red accent */
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Global Fixed Camera Background --- */
+        body {
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            /* High-quality dark camera background image with a subtle dark overlay for readability */
+            background: linear-gradient(rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.85)), url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            z-index: -1;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        /* Frosted Glass Effect on Scroll */
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 15px 50px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.8);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #eaeaea;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn:hover {
+            background: #b80710;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(229, 9, 20, 0.6);
+        }
+
+        /* --- Services Section --- */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        /* Glassmorphism Cards */
+        .service-card {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            background: rgba(20, 20, 20, 0.6);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- Portfolio Section --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 300px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay span {
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Temporary message if no images are found */
+        .no-images-msg {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            background: rgba(20, 20, 20, 0.4);
+            border-radius: 10px;
+            border: 1px dashed rgba(255,255,255,0.2);
+            color: var(--text-muted);
+        }
+
+        /* --- Contact Section --- */
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: rgba(20, 20, 20, 0.5);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 60px 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .contact-info {
+            margin-bottom: 40px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-info p {
+            color: var(--text-main);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .social-btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .whatsapp { background: #25D366; }
+        .whatsapp:hover { background: #1ebe57; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4); }
+        
+        .instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .instagram:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(220, 39, 67, 0.4); }
+        
+        .email { background: #ea4335; }
+        .email:hover { background: #d33828; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(234, 67, 53, 0.4); }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- Animations & Utilities --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            nav { padding: 20px; }
+            .nav-links { display: none; }
+            .social-buttons { flex-direction: column; width: 100%; }
+            .social-btn { justify-content: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">AP Photo <span>&</span> Film</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home">
+        <h1 class="hero-title">AP Photo & Film</h1>
+        <p class="hero-subtitle">Cinematic Videography & Professional Photography by Arpan Gohil</p>
+        <a href="#contact" class="btn"><i class="fa-brands fa-whatsapp"></i> Book a Shoot</a>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="fade-in">
+        <h2 class="section-title">What We Do</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-camera service-icon"></i>
+                <h3>Photography</h3>
+                <p>From stunning portraits to grand event coverage. We capture raw emotions and perfect lighting to freeze your best moments in time.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-video service-icon"></i>
+                <h3>Cinematic Films</h3>
+                <p>High-quality videography, seamless editing, and storytelling. We create trendy reels, event highlights, and cinematic masterpieces.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-wand-magic-sparkles service-icon"></i>
+                <h3>Editing & Post-Production</h3>
+                <p>Professional color grading, retouching, and video editing to ensure the final product matches modern trends and aesthetics.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Portfolio Section -->
+    <section id="portfolio" class="fade-in">
+        <h2 class="section-title">Our Work</h2>
+        <!-- Javascript will inject images directly into this grid -->
+        <div class="portfolio-grid" id="dynamic-portfolio">
+            <!-- Images will load here automatically -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="fade-in">
+        <h2 class="section-title">Let's Work Together</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Arpan Gohil</h3>
+                <p><i class="fa-solid fa-phone"></i> +91 8758661198</p>
+                <p><i class="fa-solid fa-envelope"></i> Apdigital244@gmail.com</p>
+            </div>
+            
+            <div class="social-buttons">
+                <a href="https://wa.me/918758661198" target="_blank" class="social-btn whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> Message on WhatsApp
+                </a>
+                
+                <!-- Updated Instagram Link -->
+                <a href="https://www.instagram.com/apphoto_and_film?igsh=MW9kNmowbGxteGc1ZQ==" target="_blank" class="social-btn instagram">
+                    <i class="fa-brands fa-instagram"></i> Follow on Instagram
+                </a>
+
+                <a href="mailto:Apdigital244@gmail.com" class="social-btn email">
+                    <i class="fa-solid fa-envelope"></i> Send an Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AP Photo and Film. All Rights Reserved. Designed for Arpan Gohil.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navbar frosted glass effect on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- Dynamic Image Auto-Loader System ---
+        const portfolioGrid = document.getElementById('dynamic-portfolio');
+        let imageCounter = 1; // Start looking for 1.jpg
+
+        function loadPortfolioImages() {
+            // Define the path to look for images in a folder named "portfolio"
+            const imagePath = `portfolio/${imageCounter}.jpg`; 
+            
+            const img = new Image();
+            
+            // If the image exists and loads successfully
+            img.onload = function() {
+                // Create the portfolio item container
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'portfolio-item';
+                
+                // Add the image tag
+                const imgElement = document.createElement('img');
+                imgElement.src = imagePath;
+                imgElement.alt = `AP Photo Work ${imageCounter}`;
+                
+                // Add the hover overlay
+                const overlayDiv = document.createElement('div');
+                overlayDiv.className = 'portfolio-overlay';
+                overlayDiv.innerHTML = `<span>Work ${imageCounter}</span>`;
+                
+                // Construct the elements inside the grid
+                itemDiv.appendChild(imgElement);
+                itemDiv.appendChild(overlayDiv);
+                portfolioGrid.appendChild(itemDiv);
+                
+                // Increment counter and try to load the NEXT number
+                imageCounter++;
+                loadPortfolioImages(); 
+            };
+            
+            // If the image DOES NOT exist (hits the end of your files)
+            img.onerror = function() {
+                console.log(`Finished checking. Loaded ${imageCounter - 1} images to the portfolio.`);
+                
+                // If it couldn't even find 1.jpg, show an instruction message on the live site
+                if (imageCounter === 1) {
+                    portfolioGrid.innerHTML = `
+                        <div class="no-images-msg">
+                            <i class="fa-solid fa-folder-open" style="font-size: 2rem; margin-bottom: 10px; color: var(--accent);"></i>
+                            <p><strong>Ready for your photos!</strong></p>
+                            <p style="font-size: 0.9rem; margin-top: 5px;">Create a folder named <code>portfolio</code> in your GitHub repository and upload photos named <code>1.jpg</code>, <code>2.jpg</code>, etc. They will automatically appear here.</p>
+                        </div>
+                    `;
+                }
+            };
+            
+            // Trigger the loading attempt
+            img.src = imagePath;
+        }
+
+        // Start the loading sequence when the script runs
+        loadPortfolioImages();
+    </script>
+</body>
+</html>
